@@ -1,0 +1,1 @@
+Welcome to the activerecord-jdbc-adapter wiki!
