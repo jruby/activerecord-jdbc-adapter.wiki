@@ -1,1 +1,16 @@
-Welcome to the activerecord-jdbc-adapter wiki!
+ActiveRecord JDBC Adapter
+================================================================================
+
+Please help fill out the content of this wiki!
+
+Much of the documentation on AR-JDBC can be found elsewhere.
+
+Resources
+--------------------------------------------------------------------------------
+
+- [README on the AR-JDBC project home page](https://github.com/jruby/activerecord-jdbc-adapter)
+- [ActiveRecord JDBC page on the JRuby wiki](https://github.com/jruby/jruby/wiki/ActiveRecord-JDBC)
+
+### For AR-JDBC Developers
+
+- Read [[Releases]] to find out about how to make an AR-JDBC release.
