@@ -84,7 +84,7 @@ and pushes the gems to rubygems.org.
    [Travis build results](http://travis-ci.org/#!/jruby/activerecord-jdbc-adapter),
    and ensure that as many test suites pass as possible.
 1. Update the `lib/arjdbc/version.rb` with the new version.
-2. Run `rake all:build` to make sure you can build gems of all adapters.
+2. Run `rake all:build` to make sure you can build gems of all adapters and jdbc-* drivers.
 3. Ensure there are no uncommitted files!
-4. Ensure there is no `v<version>` tag! (`all:release` will create it for you.)
-5. Run `rake all:release` to re-build gems, tag, and push to rubygems.org.
+4. Ensure there is no `v<version>` tag! (`adapters:release` will create it for you.)
+5. Run `rake adapters:release` to re-build gems, tag, and push to rubygems.org.
