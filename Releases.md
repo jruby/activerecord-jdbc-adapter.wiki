@@ -74,8 +74,8 @@ build and push the gem to rubygems.org.
 Releasing the Adapters
 --------------------------------------------------------------------------------
 
-Unlike drivers, adapters are released all at once. The `all:build` task builds
-the adapter gems, while the `all:release` task builds, tags the git repository,
+Unlike drivers, adapters are released all at once. The `adapters:build` task builds
+the adapter gems, while the `adapters:release` task builds, tags the git repository,
 and pushes the gems to rubygems.org.
 
 ### Summary
