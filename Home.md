@@ -7,7 +7,8 @@ Much of the documentation on AR-JDBC can be found elsewhere.
 
 ## Extensions
 
-- [ActiveRecord JDBC adapter for SAP MaxDB database](https://github.com/sapnwcloudlabs/activerecord-maxdb-adapter)
+- [ActiveRecord JDBC adapter for SAP MaxDB database](https://github.com/SAP/cloud-activerecord-maxdb-adapter)
+- [ActiveRecord JDBC adapter for Sybase ASE database](https://github.com/SAP/cloud-activerecord-jdbcsybase-adapter)
 
 ## Resources
 
