@@ -54,9 +54,14 @@ the **connection_alive_sql:** setting was only needed as long as you do not use 
 
 **NOTE:** Always use a JDBC 4.0 compliant driver if possible since AR-JDBC 1.3.0 requires Java 6 at minimum and thus you do have it available within your Java install. Older drivers will still work but might need setting a *connection_alive_sql:* otherwise we won't be able to check whether a connection is valid (JDBC 4.0 provides a `isValid` API). This applies mostly to **adapter: jdbc** as for specific adapters we set a correct alive SQL whenever necessary.
 
+### JDBC
+
+* one can change the driver to be used (assuming it's on the class-path) for a specific adapter by specifying **driver:** (user set configuration values are always kept)
+* (built-in) [escape processing][0] can be enabled by setting **statement_escape_processing: true**, it is disabled by default (since 1.3.0)
+**NOTE:** MySQL's Connector/J has a known statement processing bug, also it's not implemented correctly by the SQLite JDBC driver
+
 ### Overrides
 
-* one can override the driver to be used (assuming it's on the class-path) for a specific adapter by specifying **driver:** (user set configuration values are always kept)
 * **adapter_spec:** and **adapter_class:** values can be changed programatically in case you need to extend/change the adapter behavior
 
 ### H2/HSQLDB
@@ -89,3 +94,4 @@ System properties are usually configured as JVM command line options and are sup
 
 * setting **arjdbc.postgresql.iterval.raw=true** will not format native interval values according to the Rails expected format but will use the raw format returned from the driver
 
+[0]: http://docs.oracle.com/javase/6/docs/api/java/sql/Statement.html#setEscapeProcessing(boolean)
