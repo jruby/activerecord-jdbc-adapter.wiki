@@ -7,7 +7,7 @@ Much of the documentation on AR-JDBC can be found elsewhere.
 ### Resources
 
 - [README on the project home page](https://github.com/jruby/activerecord-jdbc-adapter#activerecord-jdbc-adapter)
-- [Supported Configuration Options](Configuration)
+- [Supported Configuration Options](https://github.com/jruby/activerecord-jdbc-adapter/wiki/Configuration)
 - [ActiveRecord-JDBC page on the JRuby wiki](https://github.com/jruby/jruby/wiki/ActiveRecord-JDBC)
 
 #### For AR-JDBC Developers
