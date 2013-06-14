@@ -16,6 +16,9 @@ Much of the documentation on AR-JDBC can be found elsewhere.
 
 ### Extensions
 
+- [ActiveRecord adapter for DBF files [DBASE/FOXPRO/VFP]](https://github.com/nightshade427/activerecord-jdbcdbf-adapter) **out-dated**
+- [Sybase SQLAnywhere JDBC adapter](https://github.com/griff/activerecord-jdbcsqlanywhere-adapter)
 - [ActiveRecord JDBC adapter for SAP MaxDB database](https://github.com/SAP/cloud-activerecord-maxdb-adapter)
 - [ActiveRecord JDBC adapter for Sybase ASE database](https://github.com/SAP/cloud-activerecord-jdbcsybase-adapter)
-- [Shared experience around creating ActiveRecord JDBC extensions](https://github.com/sap/cloud-activerecord-maxdb-adapter/wiki/Creating-ActiveRecord-JDBC-adapters), [examples](https://github.com/SAP/cloud-activerecord-maxdb-adapter/wiki/Examples)
+
+[Creating ActiveRecord JDBC extensions](https://github.com/sap/cloud-activerecord-maxdb-adapter/wiki/Creating-ActiveRecord-JDBC-adapters), [SAP's MaxDB examples](https://github.com/SAP/cloud-activerecord-maxdb-adapter/wiki/Examples)
