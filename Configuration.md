@@ -1,6 +1,7 @@
 This page tracks all available AR-JDBC configuration options, accepted system properties as well as Java driver specifics.
 
-* [Database Config](#database-config)
+* [Database Setup](#database-config)
+* [Adapter Configuration](#adapter-config)
 * [System Properties](#system-properties)
 * [Driver Specifics](#driver-specifics)
 
@@ -76,6 +77,24 @@ test:
 ### MSSQL
 
 * our SQLServer adapter configuration accepts the **instance:**, **domain:** and **appname:** config options
+
+
+<a name="adapter-config">
+## Adapter Config
+
+### MySQL
+
+* use `ArJdbc::MySQL.emulate_booleans = false` to disable boolean emulation with TINYINTs
+  `ActiveRecord::ConnectionAdapters::MysqlAdapter.emulate_booleans = false` works as well
+
+### Oracle
+
+* use `ArJdbc::Oracle.emulate_booleans = false` to disable boolean emulation with NUMBER(1)
+
+### DB2
+
+* use `ArJdbc::DB2.emulate_booleans = false` to disable boolean emulation
+* `config.active_record.auto_explain_threshold_in_seconds` should be commented for Rails < 4.0
 
 <a name="system-properties">
 ## System (ENV) Properties
