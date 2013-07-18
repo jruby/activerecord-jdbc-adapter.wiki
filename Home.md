@@ -12,7 +12,7 @@ Much of the documentation on AR-JDBC can be found elsewhere.
 
 #### For AR-JDBC Developers
 
-- [[Releases]] to find out about how to make an AR-JDBC (multi-gem) release.
+- Read [[Releases]] to find out about how to make an AR-JDBC (multi-gem) release.
 
 ### Extensions
 
