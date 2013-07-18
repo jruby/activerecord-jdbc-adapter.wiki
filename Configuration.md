@@ -76,8 +76,8 @@ test:
 
 ### MSSQL
 
-* our SQLServer adapter configuration accepts the **instance:**, **domain:** and **appname:** config options
-
+* our SQLServer adapter configuration accepts the **instance:**, **domain:** and **appname:** config options (jTDS driver)
+* using the SQLJDBC driver we support the **instance:**, **domain:** and **application:** options and the **integrated_security:** flag on Windows (needs *sqljdbc_auth.dll*) for details see [MS-SQL](MS-SQL)
 
 <a name="adapter-config">
 ## Adapter Config
