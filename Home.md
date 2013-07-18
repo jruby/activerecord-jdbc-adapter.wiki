@@ -8,7 +8,7 @@ Much of the documentation on ActiveRecord-JDBC-Adapter (AR-JDBC) can be found el
 - [Supported Configuration Options](https://github.com/jruby/activerecord-jdbc-adapter/wiki/Configuration)
 - [ActiveRecord-JDBC page on the JRuby wiki](https://github.com/jruby/jruby/wiki/ActiveRecord-JDBC) **out-dated**
 
-- [MSSQL Adapter for SQLServer](https://github.com/jruby/activerecord-jdbc-adapter/wiki/MSSQL)
+- [MS-SQL Adapter for SQLServer](https://github.com/jruby/activerecord-jdbc-adapter/wiki/MS-SQL)
 
 #### For AR-JDBC Developers
 
