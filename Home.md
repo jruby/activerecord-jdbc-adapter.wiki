@@ -1,8 +1,7 @@
-## ActiveRecord JDBC Adapter
 
 Please help fill out the content of this wiki!
 
-Much of the documentation on AR-JDBC can be found elsewhere.
+Much of the documentation on ActiveRecord-JDBC-Adapter (AR-JDBC) can be found elsewhere.
 
 ### Resources
 
