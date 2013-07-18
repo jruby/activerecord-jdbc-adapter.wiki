@@ -1,4 +1,3 @@
-
 Please help fill out the content of this wiki!
 
 Much of the documentation on ActiveRecord-JDBC-Adapter (AR-JDBC) can be found elsewhere.
@@ -7,11 +6,13 @@ Much of the documentation on ActiveRecord-JDBC-Adapter (AR-JDBC) can be found el
 
 - [README on the project home page](https://github.com/jruby/activerecord-jdbc-adapter#activerecord-jdbc-adapter)
 - [Supported Configuration Options](https://github.com/jruby/activerecord-jdbc-adapter/wiki/Configuration)
-- [ActiveRecord-JDBC page on the JRuby wiki](https://github.com/jruby/jruby/wiki/ActiveRecord-JDBC)
+- [ActiveRecord-JDBC page on the JRuby wiki](https://github.com/jruby/jruby/wiki/ActiveRecord-JDBC) **out-dated**
+
+- [MSSQL Adapter for SQLServer](https://github.com/jruby/activerecord-jdbc-adapter/wiki/MSSQL)
 
 #### For AR-JDBC Developers
 
-- Read [[Releases]] to find out about how to make an AR-JDBC (multi-gem) release.
+- [[Releases]] to find out about how to make an AR-JDBC (multi-gem) release.
 
 ### Extensions
 
