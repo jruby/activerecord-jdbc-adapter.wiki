@@ -109,6 +109,14 @@ System properties are usually configured as JVM command line options and are sup
 
 * using **arjdbc.debug=true** one can get more debugging output (esp. from our Java API)
 
+### Dates/Times
+
+Since AR-JDBC **1.3.0** (due ActiveRecord **4.0**) the JDBC connection returns type-casted values, this handles cases such as "custom" queries e.g. *SELECT CURRENT_DATE()* correctly. To support backwards compatibility with AR <= 3.2 this gets disabled based on `ActiveRecord::VERSION` but users are allowed to change this using the **arjdbc.datetime.raw** system property (accepted values are true/false)
+
+### Booleans
+
+Just like Date/Times boolean values are handled the same way (based on ActiveRecord) and might be user-controlled using the **arjdbc.boolean.raw** system property (true on <= 3.2 and false for >= 4.0 by default).
+
 ### PostgreSQL
 
 * setting **arjdbc.postgresql.iterval.raw=true** will not format native interval values according to the Rails expected format but will use the raw format returned from the driver
