@@ -6,4 +6,6 @@ In *ActiveRecord* 3.1 methods such as `exec_query`, `exec_insert` and `exec_upda
 
 When setting non-string values for string/text columns the adapter does a bit of quoting to make sure the database does not vomit. Some of the quoting logic was a bit surprising and seemed redundant esp. since **1.3** supports prepared statements thus things got changed, namely :
 * for `true`/`false` values `to_s` will be called, previously they were "quoted" into `'0'`/`'1'` values
-* for non-numeric, non-boolean, non-string and date-like objects (e.g. Hash-es) **1.2** does `to_yaml` while 1.3 simply calls `to_s`
+* for non-numeric, non-boolean, non-string and non-date-like objects (e.g. Hash-es) **1.2** does `to_yaml` while **1.3** calls `to_s` 
+ 
+ NOTE: this is all assuming plain-old non-serializable attributes - those behave as expected. Also on *ActiveRecord* 2.3 it behaves the same as before (returns `to_yaml`) due the way how serialized attributes are handled in 2.3.
