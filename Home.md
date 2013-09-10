@@ -1,5 +1,7 @@
 Please help fill out the content of this wiki!
 
+**[Migrating from AR-JDBC 1.2.x to 1.3.0](https://github.com/jruby/activerecord-jdbc-adapter/wiki/Migrating-from-1.2.x-to-1.3.0)**
+
 Much of the documentation on ActiveRecord-JDBC-Adapter (AR-JDBC) can be found elsewhere.
 
 ### Resources
