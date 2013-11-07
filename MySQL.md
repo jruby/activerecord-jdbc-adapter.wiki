@@ -27,6 +27,8 @@ production:
     #useUsageAdvisor: true # lots off output
 ```
 
+Reference for all supported Connector/J properties: http://dev.mysql.com/doc/refman/5.6/en/connector-j-reference-configuration-properties.html
+
 ### Fail-Over
 
 Since AR-JDBC relies on JDBC we inherit whatsoever the driver shoots at us, for the official MySQL Connector/J among others it's fail-over support. This might turn out useful for a number of high-availability scenarios. The support is very simple and you can use it anytime you use our MySQL adapter, just specify multiple hosts e.g. :
