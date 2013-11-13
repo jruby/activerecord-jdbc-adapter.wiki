@@ -82,6 +82,17 @@ test:
 <a name="adapter-config">
 ## Adapter Config
 
+### PostgreSQL
+
+* some of the PG environment variables are supported (since AR-JDBC 1.3.3) for better compatibility, namely :
+ - PGHOST
+ - PGPORT
+ - PGUSER
+ - PGDATABASE
+ - PGPASSWORD
+ - PGCONNECT_TIMEOUT
+
+
 ### MySQL
 
 * use `ArJdbc::MySQL.emulate_booleans = false` to disable boolean emulation with TINYINTs
@@ -91,9 +102,11 @@ test:
 
 ... and more can be found on the [[MySQL]] dedicated wiki page
 
+
 ### Oracle
 
 * use `ArJdbc::Oracle.emulate_booleans = false` to disable boolean emulation with NUMBER(1)
+
 
 ### DB2
 
