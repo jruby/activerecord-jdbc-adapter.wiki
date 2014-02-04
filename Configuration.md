@@ -65,10 +65,23 @@ the **connection_alive_sql:** setting was only needed as long as you do not use 
 
 * **adapter_spec:** and **adapter_class:** values can be changed programatically in case you need to extend/change the adapter behavior
 
+### Derby
+
+* with `adapter: derby` the default transaction isolation (since 1.3.6) might be tuned :
+```yaml
+production:
+  adapter: derby
+  url: jdbc:derby:memory:InMemoryDB;create=true
+  # we force Derby into SERIALIZABLE in 1.2/1.3 (by default)
+  # this will likely change in the future - for now to keep
+  # the DB system default use: transaction_isolation: false
+  transaction_isolation: REPEATABLE_READ
+```
+
 ### H2/HSQLDB
 
 * when using `adapter: hsqldb` one might use the **mem:/file:** prefixes when specifying a database e.g.
-```
+```yaml
 test:
   adapter: h2
   database: "mem:testdb"
