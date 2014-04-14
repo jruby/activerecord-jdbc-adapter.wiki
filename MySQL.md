@@ -27,7 +27,13 @@ production:
     #useUsageAdvisor: true # lots off output
 ```
 
-Reference for all supported Connector/J properties: http://dev.mysql.com/doc/refman/5.6/en/connector-j-reference-configuration-properties.html
+Reference for all supported properties: http://dev.mysql.com/doc/refman/5.6/en/connector-j-reference-configuration-properties.html
+
+### SSL
+
+Configuring SSL is a bit different than on MRI, since we're not using the "native" MySQL client library. Usually, instead one sets up the JVM with the desired key/trust stores, preferably using the JVM's native key-store format.
+
+Sample guide of a setup with Tomcat http://albertolarripa.com/2012/06/02/how-to-enable-data-encryption-ssl-for-a-jdbc-driver/
 
 ### Fail-Over
 
