@@ -59,7 +59,10 @@ the **connection_alive_sql:** setting was only needed as long as you do not use 
 
 * one can change the driver to be used (assuming it's on the class-path) for a specific adapter by specifying **driver:** (user set configuration values are always kept)
 * (built-in) [escape processing][0] can be enabled by setting **statement_escape_processing: true**, it is disabled by default (since 1.3.0)
-**NOTE:** MySQL's Connector/J has a known statement processing bug, also it's not implemented correctly by the SQLite JDBC driver
+
+  **NOTE:** MySQL's Connector/J has a known statement processing bug, also it's not implemented correctly by the SQLite JDBC driver
+
+* **configure_connection: false** disables the `configure_connection` "new connection" initialization call on the adapter (since 1.4.0)
 
 ### Overrides
 
@@ -90,7 +93,7 @@ test:
 ### MSSQL
 
 * our SQLServer adapter configuration accepts the **instance:**, **domain:** and **appname:** config options (jTDS driver)
-* using the SQLJDBC driver we support the **instance:**, **domain:** and **application:** options and the **integrated_security:** flag on Windows (needs *sqljdbc_auth.dll*) for details see [MS-SQL](MS-SQL)
+* using the SQLJDBC driver we support the **instance:**, **domain:** and **application:** options and the **integrated_security:** flag on Windows (needs *sqljdbc_auth.dll*) for details see [[MS-SQL]]
 
 <a name="adapter-config">
 ## Adapter Config
