@@ -27,7 +27,7 @@ production:
     #useUsageAdvisor: true # lots off output
 ```
 
-Reference for all supported properties: http://dev.mysql.com/doc/refman/5.6/en/connector-j-reference-configuration-properties.html
+Reference for all supported properties: http://dev.mysql.com/doc/connector-j/en/connector-j-reference-configuration-properties.html
 
 ### SSL
 
