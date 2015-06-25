@@ -9,7 +9,7 @@ production:
     profileSQL: true # will profile/explain each SQL operation
     #autoSlowLog: true # alternatively (less logging) use this
 ```
-NOTE: logging won't use `ActiveRecord::Base.logger` but should instead print to Java's `System.err` by default.
+**NOTE:** logging won't use `ActiveRecord::Base.logger` but should instead print to Java's `System.err` by default.
 
 ### Troubleshooting
 
@@ -31,9 +31,9 @@ Reference for all supported properties: http://dev.mysql.com/doc/connector-j/en/
 
 ### SSL
 
-Configuring SSL is a bit different than on MRI, since we're not using the "native" MySQL client library. Usually, instead one sets up the JVM with the desired key/trust stores, preferably using the JVM's native key-store format.
+Configuring SSL is a bit different than on MRI, since we're not using the "native" MySQL client library. Usually, instead one sets up the JVM with the desired key/trust stores, preferably using the JVM's native key-store format. Please read the official documentation: http://dev.mysql.com/doc/connector-j/en/connector-j-reference-using-ssl.html
 
-Sample guide of a setup with Tomcat http://albertolarripa.com/2012/06/02/how-to-enable-data-encryption-ssl-for-a-jdbc-driver/
+Another (older) guide of a MySQL Connector/J setup with Tomcat http://albertolarripa.com/2012/06/02/how-to-enable-data-encryption-ssl-for-a-jdbc-driver/
 
 ### Fail-Over
 
