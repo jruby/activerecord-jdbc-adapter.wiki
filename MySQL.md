@@ -37,7 +37,7 @@ Another (older) guide of a MySQL Connector/J setup with Tomcat http://albertolar
 
 ### Fail-Over
 
-Since AR-JDBC relies on JDBC we inherit whatsoever the driver shoots at us, for the official MySQL Connector/J among others it's fail-over support. This might turn out useful for a number of high-availability scenarios. The support is very simple and you can use it anytime you use our MySQL adapter, just specify multiple hosts e.g. :
+Since AR-JDBC relies on JDBC we inherit whatsoever the driver shoots at us, for the official MySQL Connector/J among others it's fail-over support (multi-host connections). This might turn out useful for a number of high-availability scenarios. The support is very simple and you can use it any-time you use the MySQL adapter, just specify multiple hosts e.g. :
 ```yaml
 production
   adapter: mysql
@@ -49,4 +49,6 @@ production
     failOverReadOnly: true # default value
     secondsBeforeRetryMaster: 30 # default
 ```
-Whenever the first (master) host goes down the following hosts will be used (in read-only mode by default) for queries. Please consult the official documentation for how fail-over behaves and what are it's costs (it will only fail-over during connection initialization as long as the **autoReconnect** property is not set to `true`) http://dev.mysql.com/doc/refman/5.0/en/connector-j-reference-configuration-properties.html
+Whenever the first (master) host goes down the following hosts will be used (in read-only mode by default) for queries. Please consult the official documentation for how fail-over behaves and what are its costs (only fails-over during connection initialization as long as the **autoReconnect** property is not set to `true`) http://dev.mysql.com/doc/connector-j/en/connector-j-config-failover.html
+
+**NOTE:** Please be aware that these features are available using the official (jdbc-mysql) driver, since we also support MariaDB's (jdbc-mariadb) driver.
