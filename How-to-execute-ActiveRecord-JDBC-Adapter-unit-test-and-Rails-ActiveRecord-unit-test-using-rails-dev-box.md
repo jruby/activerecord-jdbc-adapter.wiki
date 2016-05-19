@@ -133,6 +133,7 @@ postgres=# \q
 postgres@rails-dev-box:~$ logout
 vagrant@rails-dev-box:~/activerecord-jdbc-adapter$
 ```
+### Execute ActiveRecord JDBC Adapter unit test 
 
 * Bundle and execute rake
 ```
@@ -162,6 +163,8 @@ vagrant@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake test_mysql
 230 tests, 436 assertions, 9 failures, 38 errors, 0 pendings, 7 omissions, 0 notifications
 78.9238% passed
 ```
+
+### Execute Rails ActiveRecord unit test v5.0.0.rc1 from ActiveRecord JDBC Adapter
 
 * Execute test_postgresql of ActiveRecord JDBC Adapter
 ```
@@ -224,8 +227,6 @@ Using activerecord-jdbcpostgresql-adapter 1.3.20 from git://github.com/jruby/act
 Using activerecord-jdbcsqlite3-adapter 1.3.20 from git://github.com/jruby/activerecord-jdbc-adapter.git (at rails-5@d9076e9)
 ```
 
-* Execute Rails ActiveRecord unit test v5.0.0.rc1 from ActiveRecord JDBC Adapter (alternative)
-
 * Configure RAILS location to point the local file system which has cloned `rails`
 ```
 vagrant@rails-dev-box:~/rails/activerecord$ cd ~/activerecord-jdbc-adapter
@@ -247,7 +248,7 @@ vagrant@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake rails:test_m
 vagrant@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake rails:test_postgres
 ```
 
-** Execute Rails ActiveRecord unit test v5.0.0.rc1 from Rails (alternative)
+### Execute Rails ActiveRecord unit test v5.0.0.rc1 from Rails (alternative)
 ```
 vagrant@rails-dev-box:~/rails/activerecord$ cd ~/rails/activerecord
 vagrant@rails-dev-box:~/rails/activerecord$ bundle exec rake test:jdbcsqlite3
