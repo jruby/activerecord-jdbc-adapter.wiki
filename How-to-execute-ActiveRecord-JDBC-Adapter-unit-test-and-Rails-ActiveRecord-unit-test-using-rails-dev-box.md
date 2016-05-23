@@ -59,12 +59,13 @@ rbenv is a function
 vagrant@rails-dev-box:~$ git clone https://github.com/rbenv/ruby-build.git ~/.rbenv/plugins/ruby-build
 ```
 
-* Install JRuby 9.1.0.0 and make it default
+* Install JRuby 9.1.1.0 and make it default
 ```
-vagrant@rails-dev-box:~$ rbenv install jruby-9.1.0.0
-vagrant@rails-dev-box:~$ rbenv global jruby-9.1.0.0
+vagrant@rails-dev-box:~$ rbenv install jruby-9.1.1.0
+vagrant@rails-dev-box:~$ rbenv global jruby-9.1.1.0
 vagrant@rails-dev-box:~$ ruby -v
-jruby 9.1.0.0 (2.3.0) 2016-05-02 a633c63 OpenJDK 64-Bit Server VM 25.91-b14 on 1.8.0_91-8u91-b14-0ubuntu4~15.10.1-b14 +jit [linux-x86_64]
+jruby 9.1.1.0 (2.3.0) 2016-05-19 fe84e89 OpenJDK 64-Bit Server VM 25.91-b14 on 1.8.0_91-8u91-b14-0ubuntu4~15.10.1-b14 +jit [linux-x86_64]
+
 ```
 
 * Install bundle
