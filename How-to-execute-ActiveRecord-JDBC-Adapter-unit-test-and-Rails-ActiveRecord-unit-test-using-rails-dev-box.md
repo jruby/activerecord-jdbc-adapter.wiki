@@ -163,9 +163,6 @@ vagrant@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake test_mysql
 230 tests, 436 assertions, 9 failures, 38 errors, 0 pendings, 7 omissions, 0 notifications
 78.9238% passed
 ```
-
-### Execute Rails ActiveRecord unit test v5.0.0.rc1 from ActiveRecord JDBC Adapter
-
 * Execute test_postgresql of ActiveRecord JDBC Adapter
 ```
 vagrant@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake test_postgresql
@@ -173,6 +170,8 @@ vagrant@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake test_postgre
 382 tests, 604 assertions, 31 failures, 88 errors, 2 pendings, 10 omissions, 0 notifications
 67.7419% passed
 ```
+
+### Execute Rails ActiveRecord unit test v5.0.0.rc1 from ActiveRecord JDBC Adapter
 
 * Clone Rails and checkout `v5.0.0.rc1` to execute Rails ActiveRecord unit test 
 ```
