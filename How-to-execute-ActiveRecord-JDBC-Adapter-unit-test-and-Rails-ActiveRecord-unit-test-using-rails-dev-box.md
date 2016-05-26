@@ -12,7 +12,7 @@ Since this document is created for testing purpose only, then please do not appl
 ### Steps to execute at host OS
 * Clone rails-dev-box
 ```
-> git clone https://github.com/rails/rails-dev-box
+> git clone -b runs_ar_jdbc https://github.com/yahonda/rails-dev-box.git
 ```
 
 * Bring up rails-dev-box
@@ -26,51 +26,11 @@ Since this document is created for testing purpose only, then please do not appl
 ```
 ### steps to execute at guest (rails-dev-box)
 
-* Install openjdk-8-jdk
+* Validate which JRuby version is installed
 ```
-vagrant@rails-dev-box:~$ sudo apt-get install openjdk-8-jdk -y
-... snip ...
-vagrant@rails-dev-box:~$ java -version
-openjdk version "1.8.0_91"
-OpenJDK Runtime Environment (build 1.8.0_91-8u91-b14-0ubuntu4~15.10.1-b14)
-OpenJDK 64-Bit Server VM (build 25.91-b14, mixed mode)
-```
-
-* Install ant
-```
-vagrant@rails-dev-box:~$ sudo apt-get install ant -y
-... snip ...
-vagrant@rails-dev-box:~$ ant -version
-Apache Ant(TM) version 1.9.6 compiled on July 8 2015
-```
-
-* Install rbenv and ruby-build
-```
-vagrant@rails-dev-box:~$ git clone https://github.com/rbenv/rbenv.git ~/.rbenv
-vagrant@rails-dev-box:~$ cd ~/.rbenv && src/configure && make -C src
-vagrant@rails-dev-box:~$ cd ~
-vagrant@rails-dev-box:~$ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
-vagrant@rails-dev-box:~$ ~/.rbenv/bin/rbenv init
-vagrant@rails-dev-box:~$ echo 'eval "$(rbenv init -)"' >> ~/.bashrc
-vagrant@rails-dev-box:~$ . ./.bashrc
-vagrant@rails-dev-box:~$ type rbenv
-rbenv is a function
-... snip ...
-vagrant@rails-dev-box:~$ git clone https://github.com/rbenv/ruby-build.git ~/.rbenv/plugins/ruby-build
-```
-
-* Install JRuby 9.1.1.0 and make it default
-```
-vagrant@rails-dev-box:~$ rbenv install jruby-9.1.1.0
-vagrant@rails-dev-box:~$ rbenv global jruby-9.1.1.0
 vagrant@rails-dev-box:~$ ruby -v
 jruby 9.1.1.0 (2.3.0) 2016-05-19 fe84e89 OpenJDK 64-Bit Server VM 25.91-b14 on 1.8.0_91-8u91-b14-0ubuntu4~15.10.1-b14 +jit [linux-x86_64]
 
-```
-
-* Install bundle
-```
-vagrant@rails-dev-box:~$ gem install bundle
 ```
 
 * Update git config (if necessary)
@@ -85,59 +45,19 @@ vagrant@rails-dev-box:~$ cd activerecord-jdbc-adapter/
 vagrant@rails-dev-box:~/activerecord-jdbc-adapter$ git checkout rails-5
 ```
 
-* Update environment variables for ActiveRecord JDBC Adapter unit test
+* Update AR_VERSION environment variable for ActiveRecord JDBC Adapter unit test
 
 ```
-vagrant@rails-dev-box:~$ echo 'export PGHOST=localhost' >> ~/.bashrc
-vagrant@rails-dev-box:~$ echo 'export AR_VERSION=5.0.0.rc1' >> ~/.bashrc
+vagrant@rails-dev-box:~/activerecord-jdbc-adapter$ echo 'export AR_VERSION=5.0.0.rc1' >> ~/.bashrc
 vagrant@rails-dev-box:~/activerecord-jdbc-adapter$ . ~/.bashrc
 ```
+You can change `5.0.0.rc1` to newer version when released.
 
-* Update mysql root user password to empty
-```
-vagrant@rails-dev-box:~/activerecord-jdbc-adapter$ mysql -uroot -proot
-
-mysql> set password = '';
-Query OK, 0 rows affected (0.01 sec)
-
-mysql> quit
-Bye
-```
-
-* Update PostgreSQL hb_hba.conf
-```
-vagrant@rails-dev-box:~/rails/activerecord$ sudo vi /etc/postgresql/9.4/main/pg_hba.conf
-```
-
-* Comment out the default configuration for IPv4 local connections
-```
-# IPv4 local connections:
-#host    all             all             127.0.0.1/32            md5
-host    all             all             127.0.0.1/32            trust
-```
-
-* Restart PostgreSQL server to reflect pg_hba.conf change
-```
-vagrant@rails-dev-box:~/rails/activerecord$ sudo service postgresql restart
-```
-
-* Create `rails` user at PostgreSQL database
-```
-vagrant@rails-dev-box:~/activerecord-jdbc-adapter$ sudo su - postgres
-postgres@rails-dev-box:~$ psql
-psql (9.4.7)
-Type "help" for help.
-
-postgres=# create user rails superuser;
-CREATE ROLE
-postgres=# \q
-postgres@rails-dev-box:~$ logout
-vagrant@rails-dev-box:~/activerecord-jdbc-adapter$
-```
 ### Execute ActiveRecord JDBC Adapter unit test 
 
 * Bundle and execute rake
 ```
+vagrant@rails-dev-box:~$ cd ~/activerecord-jdbc-adapter/
 vagrant@rails-dev-box:~/activerecord-jdbc-adapter$ bundle
 ... snip ...
 vagrant@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake
