@@ -44,15 +44,19 @@ ubuntu@rails-dev-box:~$ cd activerecord-jdbc-adapter/
 ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ git checkout rails-5
 ```
 
-* Update AR_VERSION environment variable for ActiveRecord JDBC Adapter unit test
+* Update AR_VERSION environment variable to `5-0-stable` for ActiveRecord JDBC Adapter unit test
 
 ```
-ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ echo 'export AR_VERSION=5.0.1' >> ~/.bashrc
+ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ echo 'export AR_VERSION=5-0-stable' >> ~/.bashrc
 ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ . ~/.bashrc
 ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ echo $AR_VERSION
-5.0.1
+5-0-stable
 ```
-You can change AR_VERSION value to a newer version when released.
+
+* Execute bundle install to install necessary gems
+```
+ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle install
+```
 
 ### Execute ActiveRecord JDBC Adapter unit test 
 
@@ -80,14 +84,14 @@ ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake test_postgres
 67.0391% passed
 ```
 
-### Execute Rails ActiveRecord unit test v5.0.0.1 from ActiveRecord JDBC Adapter
+### Execute Rails ActiveRecord unit test from ActiveRecord JDBC Adapter
 
-* Clone Rails and checkout `v5.0.1` tag to execute Rails ActiveRecord unit test 
+* Clone Rails and checkout `5-0-stable` branch to execute Rails ActiveRecord unit test 
 ```
 ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ cd ~
 ubuntu@rails-dev-box:~$ git clone https://github.com/rails/rails
 ubuntu@rails-dev-box:~$ cd rails/activerecord
-ubuntu@rails-dev-box:~/rails/activerecord$ git checkout v5.0.1
+ubuntu@rails-dev-box:~/rails/activerecord$ git checkout 5-0-stable
 ```
 
 * Add AR_JDBC environment variable to use ActiveRecord JDBC Adapter `rails-5` branch
@@ -146,24 +150,27 @@ ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ echo $RAILS
 /home/ubuntu/rails/
 ```
 
-* Execute Rails ActiveRecord unit test v5.0.1 for sqlite3
+* Execute Rails ActiveRecord unit test for sqlite3
 ```
+ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ cd
+ubuntu@rails-dev-box:~$ cd activerecord-jdbc-adapter
 ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake rails:test_sqlite3
 ... snip ...
 4680 runs, 8611 assertions, 3 failures, 1908 errors, 1 skips
 ```
 
-* Execute Rails ActiveRecord unit test v5.0.1 for mysql
+* Execute Rails ActiveRecord unit test for mysql
 ```
 ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake rails:test_mysql
 ... snip ...
 rake aborted!
 ```
 
-* Execute Rails ActiveRecord unit test v5.0.1 for postgres
+* Execute Rails ActiveRecord unit test postgres
 ```
 ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake rails:test_postgres
 ... snip ...
 rake aborted!
 ```
 
+End of instructions. 
