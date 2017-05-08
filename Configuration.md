@@ -57,6 +57,9 @@ the **connection_alive_sql:** setting was only needed as long as you do not use 
 ### JDBC
 
 * one can change the driver to be used (assuming it's on the class-path) for a specific adapter by specifying **driver:** (user set configuration values are always kept)
+
+* **connection_alive_timeout: 3** connection alive validation check (ping) [timeout][1] in seconds, value has no default - `isValid()` check depends on JDBC driver
+
 * (built-in) [escape processing][0] can be enabled by setting **statement_escape_processing: true**, it is disabled by default (since 1.3.0)
 
   **NOTE:** MySQL's Connector/J has a known statement processing bug, also it's not implemented correctly by the SQLite JDBC driver
@@ -152,3 +155,4 @@ Just like Date/Times boolean values are handled the same way (based on ActiveRec
 * setting **arjdbc.postgresql.iterval.raw=true** will not format native interval values according to the Rails expected format but will use the raw format returned from the driver
 
 [0]: http://docs.oracle.com/javase/6/docs/api/java/sql/Statement.html#setEscapeProcessing(boolean)
+[1]: http://docs.oracle.com/javase/6/docs/api/java/sql/Connection.html#isValid(int)
