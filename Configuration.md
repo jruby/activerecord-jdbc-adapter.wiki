@@ -5,7 +5,6 @@ This page tracks all available AR-JDBC configuration options, accepted system pr
 * [System Properties](#system-properties)
 * [Driver Specifics](#driver-specifics)
 
-<a name="database-config">
 ## Database Config
 
 It's much preferred to not change anything about your *database.yml* as much as possible esp. the adapter setting. AR-JDBC is perfectly capable of using the same adapter setting as under MRI (e.g. for built-in adapters such as `adapter: mysql2`). To tune driver specific settings you might provide a JDBC URL string with parameters e.g. 
@@ -95,7 +94,6 @@ test:
 * our SQLServer adapter configuration accepts the **instance:**, **domain:** and **appname:** config options (jTDS driver)
 * using the SQLJDBC driver we support the **instance:**, **domain:** and **application:** options and the **integrated_security:** flag on Windows (needs *sqljdbc_auth.dll*) for details see [[MS-SQL]]
 
-<a name="adapter-config">
 ## Adapter Config
 
 ### PostgreSQL
