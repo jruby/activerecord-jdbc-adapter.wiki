@@ -127,8 +127,7 @@ test:
 * use `ArJdbc::DB2.emulate_booleans = false` to disable boolean emulation
 * `config.active_record.auto_explain_threshold_in_seconds` should be commented for Rails < 4.0
 
-<a name="system-properties">
-## System (ENV) Properties
+## System Properties
 
 System properties are usually configured as JVM command line options and are supported by JRuby binary using the `-D-Jname=value` syntax.
 
