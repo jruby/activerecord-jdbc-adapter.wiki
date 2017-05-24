@@ -29,7 +29,7 @@ Since this document and this rails-dev-box is created for testing purpose only, 
 * Validate which JRuby version is installed
 ```
 ubuntu@rails-dev-box:~$ ruby -v
-jruby 9.1.7.0 (2.3.1) 2017-01-11 68056ae OpenJDK 64-Bit Server VM 25.111-b14 on 1.8.0_111-8u111-b14-2ubuntu0.16.10.2-b14 +jit [linux-x86_64]
+jruby 9.1.9.0 (2.3.3) 2017-05-15 28aa830 OpenJDK 64-Bit Server VM 25.131-b11 on 1.8.0_131-8u131-b11-0ubuntu1.16.10.2-b11 +jit [linux-x86_64]
 ```
 
 * Update git config (if necessary)
@@ -73,15 +73,15 @@ ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake test_sqlite3
 ```
 ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake test_mysql
 ... snip ...
-211 tests, 433 assertions, 26 failures, 14 errors, 0 pendings, 2 omissions, 0 notifications
-80.8612% passed
+211 tests, 434 assertions, 25 failures, 14 errors, 0 pendings, 2 omissions, 0 notifications
+81.3397% passed
 ```
 * Execute test_postgresql of ActiveRecord JDBC Adapter
 ```
 ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake test_postgresql
 ... snip ...
-364 tests, 598 assertions, 52 failures, 65 errors, 2 pendings, 6 omissions, 0 notifications
-67.0391% passed
+364 tests, 600 assertions, 52 failures, 63 errors, 2 pendings, 6 omissions, 0 notifications
+67.3184% passed
 ```
 
 ### Execute Rails ActiveRecord unit test from ActiveRecord JDBC Adapter
@@ -131,13 +131,14 @@ end
 ```
 ubuntu@rails-dev-box:~/rails/activerecord$ bundle install
 ubuntu@rails-dev-box:~/rails/activerecord$ bundle show |grep jdbc
-  * activerecord-jdbc-adapter (5.0 ee68c18)
-  * activerecord-jdbcmysql-adapter (5.0 ee68c18)
-  * activerecord-jdbcpostgresql-adapter (5.0 ee68c18)
-  * activerecord-jdbcsqlite3-adapter (5.0 ee68c18)
-  * jdbc-mysql (5.1.31 ee68c18)
-  * jdbc-postgres (9.3.1102 ee68c18)
-  * jdbc-sqlite3 (3.7.2.1 ee68c18)
+
+  * activerecord-jdbc-adapter (5.0.pre1 a8ff865)
+  * activerecord-jdbcmysql-adapter (5.0.pre1 a8ff865)
+  * activerecord-jdbcpostgresql-adapter (5.0.pre1 a8ff865)
+  * activerecord-jdbcsqlite3-adapter (5.0.pre1 a8ff865)
+  * jdbc-mysql (5.1.31 a8ff865)
+  * jdbc-postgres (9.3.1102 a8ff865)
+  * jdbc-sqlite3 (3.7.2.1 a8ff865)
 ubuntu@rails-dev-box:~/rails/activerecord$ 
 ```
 
@@ -156,21 +157,20 @@ ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ cd
 ubuntu@rails-dev-box:~$ cd activerecord-jdbc-adapter
 ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake rails:test_sqlite3
 ... snip ...
-4680 runs, 8611 assertions, 3 failures, 1908 errors, 1 skips
+4711 runs, 6458 assertions, 457 failures, 2303 errors, 1 skips
 ```
 
 * Execute Rails ActiveRecord unit test for mysql
 ```
-ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake rails:test_mysql
+ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake rails:test:mysql
 ... snip ...
 rake aborted!
 ```
 
 * Execute Rails ActiveRecord unit test postgres
 ```
-ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake rails:test_postgres
+ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake rails:test:postgres
 ... snip ...
 rake aborted!
 ```
-
-End of instructions. 
+Enjoy ActiveRecord JDBC Driver development and testing.
