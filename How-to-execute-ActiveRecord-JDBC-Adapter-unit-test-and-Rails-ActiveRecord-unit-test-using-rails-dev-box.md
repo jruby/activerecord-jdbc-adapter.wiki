@@ -29,7 +29,7 @@ Since this document and this rails-dev-box is created for testing purpose only, 
 * Validate which JRuby version is installed
 ```
 ubuntu@rails-dev-box:~$ ruby -v
-jruby 9.1.9.0 (2.3.3) 2017-05-15 28aa830 OpenJDK 64-Bit Server VM 25.131-b11 on 1.8.0_131-8u131-b11-0ubuntu1.16.10.2-b11 +jit [linux-x86_64]
+jruby 9.1.13.0 (2.3.3) 2017-09-06 8e1c115 OpenJDK 64-Bit Server VM 25.151-b12 on 1.8.0_151-8u151-b12-0ubuntu0.17.04.2-b12 +jit [linux-x86_64]
 ```
 
 * Update git config (if necessary)
@@ -37,11 +37,10 @@ jruby 9.1.9.0 (2.3.3) 2017-05-15 28aa830 OpenJDK 64-Bit Server VM 25.131-b11 on 
 ubuntu@rails-dev-box:~$ git config --global url."https://".insteadOf git://
 ```
 
-* clone ActiveRecord JDBC Adapter and checkout `rails-5` branch
+* clone ActiveRecord JDBC Adapter
 ```
 ubuntu@rails-dev-box:~$ git clone https://github.com/jruby/activerecord-jdbc-adapter
 ubuntu@rails-dev-box:~$ cd activerecord-jdbc-adapter/
-ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ git checkout rails-5
 ```
 
 * Update AR_VERSION environment variable to `5-0-stable` for ActiveRecord JDBC Adapter unit test
@@ -102,43 +101,17 @@ ubuntu@rails-dev-box:~/rails/activerecord$ echo $AR_JDBC
 true
 ```
 
-* Modify Gemfile to use `rails-5` branch
-```
-vagrant@rails-dev-box:~/rails/activerecord$ vi ../Gemfile
-```
-
-* Replace branch: 'master' with branch: 'rails-5'
-
-```ruby
-platforms :jruby do
-  if ENV['AR_JDBC']
-    gem 'activerecord-jdbcsqlite3-adapter', github: 'jruby/activerecord-jdbc-adapter', branch: 'rails-5'
-    group :db do
-      gem 'activerecord-jdbcmysql-adapter', github: 'jruby/activerecord-jdbc-adapter', branch: 'rails-5'
-      gem 'activerecord-jdbcpostgresql-adapter', github: 'jruby/activerecord-jdbc-adapter', branch: 'rails-5'
-    end
-  else
-    gem 'activerecord-jdbcsqlite3-adapter', '>= 1.3.0'
-    group :db do
-      gem 'activerecord-jdbcmysql-adapter', '>= 1.3.0'
-      gem 'activerecord-jdbcpostgresql-adapter', '>= 1.3.0'
-    end
-  end
-end
-```
-
-* Bundle to see if `rails-5` branch appears
+* Bundle 
 ```
 ubuntu@rails-dev-box:~/rails/activerecord$ bundle install
 ubuntu@rails-dev-box:~/rails/activerecord$ bundle show |grep jdbc
-
-  * activerecord-jdbc-adapter (5.0.pre1 a8ff865)
-  * activerecord-jdbcmysql-adapter (5.0.pre1 a8ff865)
-  * activerecord-jdbcpostgresql-adapter (5.0.pre1 a8ff865)
-  * activerecord-jdbcsqlite3-adapter (5.0.pre1 a8ff865)
-  * jdbc-mysql (5.1.31 a8ff865)
-  * jdbc-postgres (9.3.1102 a8ff865)
-  * jdbc-sqlite3 (3.7.2.1 a8ff865)
+  * activerecord-jdbc-adapter (5.0.pre1 f7abf6e)
+  * activerecord-jdbcmysql-adapter (5.0.pre1 f7abf6e)
+  * activerecord-jdbcpostgresql-adapter (5.0.pre1 f7abf6e)
+  * activerecord-jdbcsqlite3-adapter (5.0.pre1 f7abf6e)
+  * jdbc-mysql (5.1.44 f7abf6e)
+  * jdbc-postgres (9.4.1210)
+  * jdbc-sqlite3 (3.8.11.2)
 ubuntu@rails-dev-box:~/rails/activerecord$ 
 ```
 
@@ -155,7 +128,7 @@ ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ echo $RAILS
 ```
 ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ cd
 ubuntu@rails-dev-box:~$ cd activerecord-jdbc-adapter
-ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake rails:test_sqlite3
+ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake rails:test:sqlite3
 ... snip ...
 4711 runs, 6458 assertions, 457 failures, 2303 errors, 1 skips
 ```
