@@ -43,15 +43,6 @@ ubuntu@rails-dev-box:~$ git clone https://github.com/jruby/activerecord-jdbc-ada
 ubuntu@rails-dev-box:~$ cd activerecord-jdbc-adapter/
 ```
 
-* Update AR_VERSION environment variable to `5-0-stable` for ActiveRecord JDBC Adapter unit test
-
-```
-ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ echo 'export AR_VERSION=5-0-stable' >> ~/.bashrc
-ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ . ~/.bashrc
-ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ echo $AR_VERSION
-5-0-stable
-```
-
 * Execute bundle install to install necessary gems
 ```
 ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle install
@@ -93,7 +84,7 @@ ubuntu@rails-dev-box:~$ cd rails/activerecord
 ubuntu@rails-dev-box:~/rails/activerecord$ git checkout 5-0-stable
 ```
 
-* Add AR_JDBC environment variable to use ActiveRecord JDBC Adapter `rails-5` branch
+* Add AR_JDBC environment variable to use ActiveRecord JDBC Adapter `master` branch
 ```
 ubuntu@rails-dev-box:~/rails/activerecord$ echo 'export AR_JDBC=true' >> ~/.bashrc
 ubuntu@rails-dev-box:~/rails/activerecord$ . ~/.bashrc
