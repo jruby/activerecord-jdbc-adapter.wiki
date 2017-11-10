@@ -54,24 +54,15 @@ ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle install
 
 ```
 ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake test_sqlite3
-... snip ...
-138 tests, 310 assertions, 0 failures, 0 errors, 1 pendings, 3 omissions, 0 notifications
-99.2593% passed
 ```
 
 * Execute test_mysql of ActiveRecord JDBC Adapter
 ```
 ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake test_mysql
-... snip ...
-211 tests, 434 assertions, 25 failures, 14 errors, 0 pendings, 2 omissions, 0 notifications
-81.3397% passed
 ```
 * Execute test_postgresql of ActiveRecord JDBC Adapter
 ```
 ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake test_postgresql
-... snip ...
-364 tests, 600 assertions, 52 failures, 63 errors, 2 pendings, 6 omissions, 0 notifications
-67.3184% passed
 ```
 
 ### Execute Rails ActiveRecord unit test from ActiveRecord JDBC Adapter
@@ -96,12 +87,12 @@ true
 ```
 ubuntu@rails-dev-box:~/rails/activerecord$ bundle install
 ubuntu@rails-dev-box:~/rails/activerecord$ bundle show |grep jdbc
-  * activerecord-jdbc-adapter (5.0.pre1 f7abf6e)
-  * activerecord-jdbcmysql-adapter (5.0.pre1 f7abf6e)
-  * activerecord-jdbcpostgresql-adapter (5.0.pre1 f7abf6e)
-  * activerecord-jdbcsqlite3-adapter (5.0.pre1 f7abf6e)
-  * jdbc-mysql (5.1.44 f7abf6e)
-  * jdbc-postgres (9.4.1210)
+  * activerecord-jdbc-adapter (50.0 dbc8a55)
+  * activerecord-jdbcmysql-adapter (50.0 dbc8a55)
+  * activerecord-jdbcpostgresql-adapter (50.0 dbc8a55)
+  * activerecord-jdbcsqlite3-adapter (50.0 dbc8a55)
+  * jdbc-mysql (5.1.44 dbc8a55)
+  * jdbc-postgres (9.4.1212)
   * jdbc-sqlite3 (3.8.11.2)
 ubuntu@rails-dev-box:~/rails/activerecord$ 
 ```
