@@ -111,21 +111,15 @@ ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ echo $RAILS
 ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ cd
 ubuntu@rails-dev-box:~$ cd activerecord-jdbc-adapter
 ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake rails:test:sqlite3
-... snip ...
-4711 runs, 6458 assertions, 457 failures, 2303 errors, 1 skips
 ```
 
 * Execute Rails ActiveRecord unit test for mysql
 ```
 ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake rails:test:mysql
-... snip ...
-rake aborted!
 ```
 
 * Execute Rails ActiveRecord unit test postgres
 ```
 ubuntu@rails-dev-box:~/activerecord-jdbc-adapter$ bundle exec rake rails:test:postgres
-... snip ...
-rake aborted!
 ```
 Enjoy ActiveRecord JDBC Driver development and testing.
