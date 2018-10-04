@@ -19,9 +19,8 @@ default-time-zone='America/Los_Angeles'
 
 
 *** OPEN QUESTIONS ABOUT THE PROCESS ABOVE:
-* How often do we need to re-run step 1 if we aren't dealing with unstable timezones from smaller countries that frequently change their definition? Do we need to re-run step 1 for a big, well known timezones like 'America/Los_Angeles' for example? 
-* I'm assuming that we don't need to re-run step 1 just because of things like daylight savings time taking effect do we?
-* My guess is we only need to re-run step 1 when a timezone's *definition* changes, and otherwise its fine to leave as is. Is that correct?
+* How often do we need to re-run step 1 if we aren't dealing with unstable timezones from smaller countries that frequently change their definition? Do we need to re-run step 1 for a big, well known timezones like 'America/Los_Angeles' for example? I'm assuming that we don't need to re-run step 1 just because of things like daylight savings time taking effect do we?
+**In summary: my guess is we only need to re-run step 1 when a timezone's *definition* changes, and otherwise its fine to leave as is. Is that correct?**
 * Is it to re-run step 1 *on-the-fly*, while we are still using the database? We definitely need to restart MySQL *after* step 1, but should we stop Rails from accessing MySQL while we are importing the timezone data?
 * The man page says we should use the `--leap` option if we need leap second data... do we? Does Rails take into account leap seconds? Would we be in trouble if one used leap seconds and the other didn't?
 
