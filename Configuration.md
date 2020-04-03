@@ -132,7 +132,7 @@ test:
 
 ## System Properties
 
-System properties are usually configured as JVM command line options and are supported by JRuby binary using the `-D-Jname=value` syntax.
+System properties are usually configured as JVM command line options and are supported by JRuby binary using the `-J-Dname=value` syntax.
 
 * adapter loading for AR built-in adapters (a.k.a. also known as the holy 3 - MySQL, PostgreSQL and SQLite3) has been changed to happen lazily (since **1.3.0**). If you expect these to be loaded eagerly use a Java property e.g. **arjdbc.mysql.eager_load=true**
 
